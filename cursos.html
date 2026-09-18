@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>TradingWell — Inscripción Curso de Trading</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tw: { dark: '#0a0f1a', darker: '#060912', card: '#111827', border: '#1e293b', accent: '#10b981', 'accent-hover': '#059669', blue: '#3b82f6', 'blue-hover': '#2563eb', muted: '#94a3b8', }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0f1a; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060912; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .tab-btn.active { color: #10b981 !important; border-bottom-color: #10b981 !important; }
+
+    @keyframes fade-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fade-in-up 0.5s ease-out forwards; }
+
+    .copy-btn { transition: all 0.15s; }
+    .copy-btn:hover { background: #10b981; color: #000; border-color: #10b981; }
+
+    .badge-required { background: rgba(255,92,92,0.12); color: #ff5c5c; }
+    .badge-optional { background: rgba(148,163,184,0.12); color: #94a3b8; }
+
+    /* Nav & mobile menu from index */
+    .nav-blur {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .mobile-menu.open {
+      max-height: 600px;
+      opacity: 1;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    body { padding-top: 4rem; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER (full nav from index)                                  -->
+  <!-- ============================================================ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-tw-dark/80 nav-blur border-b border-tw-border/50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo (back to index) -->
+        <a href="index.html" class="flex items-center gap-2 group">
+          <img
+            src="images/logo.png"
+            alt="TradingWell Official Logo"
+            class="h-8 sm:h-10 w-auto object-contain group-hover:opacity-90 transition-opacity"
+          />
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html#hero" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Inicio</a>
+          <a href="index.html#signals" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Señales</a>
+          <a href="index.html#products" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Productos</a>
+          <a href="index.html#predicciones" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Predicciones</a>
+          <a href="cursos.html" class="text-sm font-medium text-tw-accent hover:text-white transition-colors">Cursos</a>
+          <a href="index.html#plataformas" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Plataformas</a>
+          <a href="index.html#community" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Comunidad</a>
+        </div>
+
+        <!-- Desktop CTA + Tab Switcher -->
+        <div class="hidden lg:flex items-center gap-3">
+          <div class="flex gap-1 bg-[#111827] rounded-lg p-1">
+            <button class="tab-btn active px-4 py-1.5 text-xs font-semibold text-white rounded-md transition-all cursor-pointer" data-tab="forms">📋 Formulario</button>
+            <button class="tab-btn px-4 py-1.5 text-xs font-semibold text-slate-500 rounded-md transition-all cursor-pointer" data-tab="classroom">🎓 Classroom</button>
+          </div>
+          <a
+            href="https://web.telegram.org/k/#@TradingWell_Hub_Signals_y_Books"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-conversion="telegram-click"
+            class="inline-flex items-center gap-2 bg-[#0088cc] hover:bg-[#006d9c] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-300 btn-cta"
+          >
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-bold tracking-wider text-white/70 uppercase">EN VIVO</span>
+            Unirse al Canal
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="menu-toggle" class="lg:hidden p-2 text-slate-300 hover:text-white transition-colors" aria-label="Abrir menú">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden">
+        <div class="flex flex-col gap-3 pb-4 border-t border-tw-border/40 pt-4">
+          <a href="index.html#hero" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Inicio</a>
+          <a href="index.html#signals" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Señales</a>
+          <a href="index.html#products" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Productos</a>
+          <a href="index.html#predicciones" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Predicciones</a>
+          <a href="cursos.html" class="text-sm font-medium text-tw-accent hover:text-white transition-colors py-2">Cursos</a>
+          <a href="index.html#plataformas" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Plataformas</a>
+          <a href="index.html#community" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Comunidad</a>
+          <!-- Mobile tab switcher -->
+          <div class="flex gap-1 bg-[#111827] rounded-lg p-1 mt-1">
+            <button class="tab-btn active flex-1 px-3 py-1.5 text-xs font-semibold text-white rounded-md transition-all cursor-pointer" data-tab="forms">📋 Formulario</button>
+            <button class="tab-btn flex-1 px-3 py-1.5 text-xs font-semibold text-slate-500 rounded-md transition-all cursor-pointer" data-tab="classroom">🎓 Classroom</button>
+          </div>
+          <a
+            href="https://web.telegram.org/k/#@TradingWell_Hub_Signals_y_Books"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-conversion="telegram-click"
+            class="inline-flex items-center justify-center gap-2 bg-[#0088cc] hover:bg-[#006d9c] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-300 mt-2"
+          >
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-bold tracking-wider text-white/70 uppercase">EN VIVO</span>
+            Unirse al Canal
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- PANEL: FORMULARIO -->
+    <div id="panel-forms" class="panel active fade-in">
+
+      <div class="bg-gradient-to-r from-[#111827] to-[#0f172a] border border-[#1e293b] border-l-[3px] border-l-[#10b981] rounded-xl p-5 mb-6">
+        <h2 class="text-lg font-bold text-white mb-1">📋 Cuestionario de Inscripción — TradingWell</h2>
+        <p class="text-sm text-slate-400">Completa el formulario para recibir tu invitación al aula de Google Classroom.</p>
+      </div>
+
+      <div class="bg-[#111827] border border-[#1e293b] rounded-xl p-5 mb-6 text-sm text-slate-400 leading-relaxed">
+        <strong class="text-[#10b981]">📌 Cómo usar:</strong> Crea un nuevo formulario en <a href="https://forms.google.com" target="_blank" class="text-[#3b82f6] underline">forms.google.com</a>. Copia exactamente los textos de cada sección. Activa "Recoger direcciones de correo electrónico" en Configuración → General.
+      </div>
+
+      <!-- FORM HEADER -->
+      <div class="bg-gradient-to-r from-[#111829] to-[#0d1a2e] border border-[#3b82f6]/30 rounded-xl p-6 mb-8">
+        <h3 class="text-xl font-bold text-[#3b82f6] mb-2">📊 Formulario de Inscripción — Curso TradingWell</h3>
+        <p class="text-xs text-slate-500 uppercase tracking-wider mb-2">Título del formulario (copiar tal cual)</p>
+        <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative mb-4">
+          <span class="text-[10px] text-slate-500 uppercase tracking-wide block mb-1">Título</span>
+          <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+          Inscripción al Curso TradingWell — Formación en Trading Profesional
+        </div>
+        <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Descripción del formulario</p>
+        <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative">
+          <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+          Bienvenido/a a TradingWell. Este formulario nos permite conocerte mejor y asegurarnos de que el curso sea la herramienta correcta para tu momento actual como inversor. Toda la información que compartas es confidencial y será usada exclusivamente para personalizar tu experiencia de aprendizaje. El proceso completo toma menos de 3 minutos. ✅
+        </div>
+        <div class="mt-4 bg-[#10b981]/10 border border-[#10b981]/20 rounded-lg p-3 text-sm text-[#10b981]">
+          <strong>⚙️ Configuración recomendada:</strong> Activar "Recoger direcciones de correo electrónico" · Modo: "Una respuesta por persona" · Enviar confirmación por correo: Activado.
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-5 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#3b82f6]/10 to-transparent border-b border-[#1e293b] px-5 py-3.5 flex items-center gap-2.5 text-sm font-bold text-[#3b82f6]">
+          <span>👤</span> Sección 1 — Datos de Contacto e Identidad
+        </div>
+        <div class="px-5 pb-3 pt-0 text-xs text-slate-500 border-b border-[#1e293b] italic">
+          "Necesitamos estos datos para enviarte el acceso a tu aula en Google Classroom y mantenerte informado."
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-block">
+          <div class="px-5 py-4 border-b border-[#1e293b] last:border-0">
+            <div class="flex items-start gap-3 mb-2.5">
+              <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span class="text-sm font-semibold text-white">¿Cuál es tu nombre completo?</span>
+            </div>
+            <div class="flex gap-2 mb-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Texto corto</span>
+              <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm text-slate-500 italic">Ej: María González López</div>
+            <div class="mt-2.5 bg-[#3b82f6]/5 border border-[#3b82f6]/20 rounded-lg px-3.5 py-2 text-xs text-[#8ab4f8]"><strong class="text-[#3b82f6]">Config:</strong> Sin validación adicional. Título exacto: "¿Cuál es tu nombre completo?"</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-block">
+          <div class="px-5 py-4 border-b border-[#1e293b] last:border-0">
+            <div class="flex items-start gap-3 mb-2.5">
+              <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span class="text-sm font-semibold text-white">Correo electrónico activo</span>
+            </div>
+            <div class="flex gap-2 mb-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Texto corto</span>
+              <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm text-slate-500 italic">Ej: maria@gmail.com</div>
+            <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative mt-2.5">
+              <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+              <span class="text-[10px] text-slate-500 block mb-1">Descripción de la pregunta</span>
+              Este será el correo con el que te enviaremos la invitación a Google Classroom. Asegúrate de que sea un Gmail activo o cualquier correo Google-compatible.
+            </div>
+            <div class="mt-2.5 bg-[#3b82f6]/5 border border-[#3b82f6]/20 rounded-lg px-3.5 py-2 text-xs text-[#8ab4f8]"><strong class="text-[#3b82f6]">Config:</strong> Activar validación → "Correo electrónico" en opciones de respuesta.</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-block">
+          <div class="px-5 py-4">
+            <div class="flex items-start gap-3 mb-2.5">
+              <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span class="text-sm font-semibold text-white">Usuario de Telegram o número de WhatsApp</span>
+            </div>
+            <div class="flex gap-2 mb-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Texto corto</span>
+              <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm text-slate-500 italic">Ej: @miusuario o +52 55 0000 0000</div>
+            <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative mt-2.5">
+              <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+              <span class="text-[10px] text-slate-500 block mb-1">Descripción de la pregunta</span>
+              Utilizamos este canal para coordinar tu acceso, enviarte recordatorios del curso y compartir actualizaciones de señales de mercado en tiempo real.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-5 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#3b82f6]/10 to-transparent border-b border-[#1e293b] px-5 py-3.5 flex items-center gap-2.5 text-sm font-bold text-[#3b82f6]">
+          <span>📊</span> Sección 2 — Perfil del Inversor (Segmentación)
+        </div>
+        <div class="px-5 pb-3 pt-0 text-xs text-slate-500 border-b border-[#1e293b] italic">
+          "Responde con honestidad — no hay respuestas correctas ni incorrectas."
+        </div>
+
+        <!-- Q4 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span class="text-sm font-semibold text-white">¿Cuál es tu nivel de experiencia en trading o inversión?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Varias opciones (radio)</span>
+            <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Totalmente desde cero — nunca he operado</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Conozco lo básico pero no soy rentable aún</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Tengo experiencia pero busco un método con disciplina</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span class="text-sm font-semibold text-white">¿Cuál es el mayor obstáculo que enfrentas actualmente como inversor?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Varias opciones (radio)</span>
+            <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> No sé leer gráficos de precio</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Pierdo dinero por decisiones emocionales</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> No entiendo cómo calcular el riesgo correctamente</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Aún no he empezado — quiero hacerlo desde cero</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span class="text-sm font-semibold text-white">¿En qué mercado(s) te interesa operar?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 font-semibold">Casillas (múltiple)</span>
+            <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded border-2 border-slate-500 shrink-0"></span> Criptomonedas (Bitcoin, Ethereum...)</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded border-2 border-slate-500 shrink-0"></span> Forex — Divisas (EUR/USD, GBP/USD...)</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded border-2 border-slate-500 shrink-0"></span> Acciones e Índices (NASDAQ, S&P 500...)</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded border-2 border-slate-500 shrink-0"></span> Todavía no lo tengo claro</div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span class="text-sm font-semibold text-white">¿Con qué capital aproximado planeas comenzar?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Varias opciones (radio)</span>
+            <span class="badge-optional text-[10px] px-2 py-0.5 rounded-full font-semibold text-slate-400">○ Opcional</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Menos de $500 USD</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Entre $500 y $2,000 USD</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Entre $2,000 y $10,000 USD</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Prefiero no indicarlo por ahora</div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">8</span>
+            <span class="text-sm font-semibold text-white">¿Cuántas horas por semana puedes dedicar al estudio?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Varias opciones (radio)</span>
+            <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Menos de 2 horas</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Entre 2 y 5 horas</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Entre 5 y 10 horas</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Más de 10 horas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-5 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#3b82f6]/10 to-transparent border-b border-[#1e293b] px-5 py-3.5 flex items-center gap-2.5 text-sm font-bold text-[#3b82f6]">
+          <span>✅</span> Sección 3 — Confirmación de Valores y Acceso
+        </div>
+        <div class="px-5 pb-3 pt-0 text-xs text-slate-500 border-b border-[#1e293b] italic">
+          "Antes de confirmar tu inscripción, necesitamos que conozcas y compartas los valores de nuestra comunidad."
+        </div>
+
+        <!-- Q9 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">9</span>
+            <span class="text-sm font-semibold text-white">Confirmación de valores TradingWell</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 font-semibold">Casilla única</span>
+            <span class="badge-required text-[10px] px-2 py-0.5 rounded-full font-semibold">● Obligatoria</span>
+          </div>
+          <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative mb-2.5">
+            <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+            En TradingWell priorizamos la transparencia y la gestión de riesgo antes que las falsas promesas de dinero rápido. No vendemos sueños — enseñamos a operar de forma profesional, con disciplina, método y honestidad.
+          </div>
+          <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#10b981]/30 rounded-lg text-sm text-slate-300">
+            <span class="w-4 h-4 rounded border-2 border-[#10b981] shrink-0 flex items-center justify-center text-[10px] text-[#10b981]">✓</span>
+            Sí, estoy de acuerdo con este enfoque y quiero aprender bajo estos principios
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="px-5 py-4 border-b border-[#1e293b]">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">10</span>
+            <span class="text-sm font-semibold text-white">¿Cómo encontraste TradingWell?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold">Varias opciones (radio)</span>
+            <span class="badge-optional text-[10px] px-2 py-0.5 rounded-full font-semibold text-slate-400">○ Opcional</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Redes sociales (Instagram, TikTok, YouTube...)</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Recomendación de un amigo o familiar</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Google u otro buscador</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Comunidad de trading o foro</div>
+            <div class="flex items-center gap-2.5 px-3 py-2 bg-[#1a1f2e] border border-[#1e293b] rounded-lg text-sm text-slate-300"><span class="w-4 h-4 rounded-full border-2 border-slate-500 shrink-0"></span> Ya seguía a TradingWell anteriormente</div>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="px-5 py-4">
+          <div class="flex items-start gap-3 mb-2.5">
+            <span class="min-w-[26px] h-[26px] bg-[#10b981] text-black rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">11</span>
+            <span class="text-sm font-semibold text-white">¿Algún tema específico o duda antes de empezar?</span>
+          </div>
+          <div class="flex gap-2 mb-2.5">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">Párrafo</span>
+            <span class="badge-optional text-[10px] px-2 py-0.5 rounded-full font-semibold text-slate-400">○ Opcional</span>
+          </div>
+          <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative mb-2.5">
+            <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+            Este espacio es tuyo. Cuéntanos qué te trajo aquí, qué esperas lograr o cualquier pregunta que tengas.
+          </div>
+          <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm text-slate-500 italic min-h-[60px]">Escribe aquí tu mensaje...</div>
+        </div>
+      </div>
+
+      <!-- MENSAJE DE CONFIRMACIÓN -->
+      <div class="bg-gradient-to-r from-[#10b981]/5 to-transparent border border-[#10b981]/20 rounded-xl p-5">
+        <h4 class="text-sm font-bold text-[#10b981] flex items-center gap-2 mb-2">📬 Mensaje de confirmación (tras enviar)</h4>
+        <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative">
+          <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+          ✅ ¡Gracias por inscribirte! En las próximas 24 a 48 horas recibirás un correo con tu invitación al aula de Google Classroom. Si tienes dudas, búscanos en nuestro canal de Telegram. — Equipo TradingWell
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: CLASSROOM -->
+    <div id="panel-classroom" class="panel fade-in">
+
+      <div class="bg-gradient-to-r from-[#111827] to-[#0f172a] border border-[#1e293b] border-l-[3px] border-l-[#f0b429] rounded-xl p-5 mb-6">
+        <h2 class="text-lg font-bold text-[#f0b429] mb-1">🎓 Estructura del Curso — Google Classroom</h2>
+        <p class="text-sm text-slate-400">4 módulos completos con materiales, descripciones y tareas listas para copiar.</p>
+      </div>
+
+      <!-- CLASSROOM HEADER INFO -->
+      <div class="bg-gradient-to-r from-[#111829] to-[#160e20] border border-[#f0b429]/30 rounded-xl p-6 mb-8">
+        <h3 class="text-xl font-bold text-[#f0b429] mb-3">📚 TradingWell — Curso Introductorio: Inversión Profesional desde Cero</h3>
+        <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative mb-3">
+          <span class="text-[10px] text-slate-500 block mb-1">Nombre del Aula</span>
+          <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+          TradingWell · Curso Introductorio — Inversión Profesional desde Cero
+        </div>
+        <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-sm text-slate-300 relative">
+          <span class="text-[10px] text-slate-500 block mb-1">Descripción del aula</span>
+          <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2.5 py-1 rounded text-[10px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+          Bienvenido/a a tu espacio de aprendizaje en TradingWell. Este curso está diseñado para llevarte desde los fundamentos absolutos del trading hasta la interpretación de señales reales de mercado, con un enfoque en gestión de riesgo, disciplina y análisis técnico aplicado. ✅
+        </div>
+        <div class="flex gap-4 mt-4 flex-wrap text-xs text-slate-500">
+          <span>📅 Duración: <strong class="text-white">4 semanas (1 módulo/semana)</strong></span>
+          <span>🏆 Evaluación: <strong class="text-white">4 tareas prácticas</strong></span>
+          <span>📂 Sección: <strong class="text-white">Promo [Mes/Año]</strong></span>
+        </div>
+      </div>
+
+      <!-- MÓDULO 1 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-6 overflow-hidden">
+        <div class="flex items-start gap-4 p-5 bg-gradient-to-r from-[#10b981]/10 to-transparent border-b border-[#10b981]/20">
+          <div class="min-w-[42px] h-[42px] bg-[#10b981]/15 border border-[#10b981]/30 rounded-xl flex items-center justify-center text-sm font-bold text-[#10b981]">01</div>
+          <div class="flex-1">
+            <h3 class="text-base font-bold text-white">🧠 Tema 1 — Fundamentos y Mentalidad del Inversor</h3>
+            <p class="text-xs text-slate-500">Semana 1 · Psicología, tipos de mercado, primeros conceptos</p>
+          </div>
+          <span class="text-[11px] px-3 py-1 rounded-full bg-[#10b981]/15 text-[#10b981] font-semibold shrink-0">Semana 1</span>
+        </div>
+
+        <div class="border-b border-[#1e293b] px-5 py-3">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">📁 Materiales de Estudio</p>
+          <div class="space-y-2.5">
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-sm shrink-0">📄</span>
+                <div><p class="text-sm font-semibold text-white">Libro TradingWell Vol. 1 — "Introducción al Mundo del Trading"</p><p class="text-[10px] text-slate-500">PDF · Material principal</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Este es el material de lectura fundamental para comenzar tu camino como inversor. El libro TradingWell Vol. 1 te introduce al ecosistema de los mercados financieros y por qué la gran mayoría de los traders principiantes pierden dinero.
+              </div>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-sm shrink-0">🎬</span>
+                <div><p class="text-sm font-semibold text-white">Video Guía — "La Mentalidad del Trader Exitoso"</p><p class="text-[10px] text-slate-500">Video · 15-20 min</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Analizamos los errores psicológicos más comunes del principiante — el FOMO, el trading emocional, el sobredimensionamiento del riesgo — y cómo evitarlos desde el día uno.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-4">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">✏️ Tarea del Módulo 1</p>
+          <div class="bg-gradient-to-r from-[#10b981]/5 to-transparent border border-[#10b981]/20 rounded-xl p-4">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#10b981]/15 text-[#10b981] font-bold uppercase">Tarea 1</span>
+              <span class="text-sm font-bold text-white">"Mi Carta de Compromiso como Inversor"</span>
+              <span class="text-[11px] text-slate-500 ml-auto">100 pts</span>
+            </div>
+            <div class="flex gap-3 mb-3 text-[11px] text-slate-500 flex-wrap">
+              <span>⏱️ Entrega: <strong class="text-slate-300">7 días</strong></span>
+              <span>📎 Formato: <strong class="text-slate-300">Documento o texto en Classroom</strong></span>
+            </div>
+            <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+              <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+              Redacta tu Carta de Compromiso personal respondiendo: 1) ¿Por qué quiero aprender a invertir? 2) ¿Qué malos hábitos quiero eliminar? 3) ¿Qué mercado me genera más curiosidad? 4) ¿Qué significa para mí "gestionar el riesgo"? 5) ¿Cuál es mi meta financiera a 12 meses?
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#10b981]">✓</span> Responde las 5 preguntas de forma completa</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#10b981]">✓</span> Menciona al menos un concepto del material del módulo</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#10b981]">✓</span> Incluye 3 términos del glosario TradingWell</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 2 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-6 overflow-hidden">
+        <div class="flex items-start gap-4 p-5 bg-gradient-to-r from-[#3b82f6]/10 to-transparent border-b border-[#3b82f6]/20">
+          <div class="min-w-[42px] h-[42px] bg-[#3b82f6]/15 border border-[#3b82f6]/30 rounded-xl flex items-center justify-center text-sm font-bold text-[#3b82f6]">02</div>
+          <div class="flex-1">
+            <h3 class="text-base font-bold text-white">📈 Tema 2 — El Arte del Análisis Técnico</h3>
+            <p class="text-xs text-slate-500">Semana 2 · Velas japonesas, soportes, resistencias y tendencias</p>
+          </div>
+          <span class="text-[11px] px-3 py-1 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-semibold shrink-0">Semana 2</span>
+        </div>
+
+        <div class="border-b border-[#1e293b] px-5 py-3">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">📁 Materiales de Estudio</p>
+          <div class="space-y-2.5">
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-sm shrink-0">📄</span>
+                <div><p class="text-sm font-semibold text-white">PDF — "Guía Definitiva de Velas Japonesas"</p><p class="text-[10px] text-slate-500">PDF · Material principal</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Las velas japonesas son el lenguaje del mercado. Aprende los patrones más importantes — Doji, Martillo, Envolvente — y cuándo tienen relevancia real en el contexto del precio.
+              </div>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-sm shrink-0">🎬</span>
+                <div><p class="text-sm font-semibold text-white">Video — "Soportes, Resistencias y Tendencias en Gráficos Reales"</p><p class="text-[10px] text-slate-500">Video con TradingView · 20-30 min</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Análisis en vivo sobre gráficos reales de Bitcoin, EUR/USD y una acción. Aprende a identificar niveles clave y trazar tendencias con precisión.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-4">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">✏️ Tarea del Módulo 2</p>
+          <div class="bg-gradient-to-r from-[#3b82f6]/5 to-transparent border border-[#3b82f6]/20 rounded-xl p-4">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#3b82f6] font-bold uppercase">Tarea 2</span>
+              <span class="text-sm font-bold text-white">"Mi Primer Análisis Técnico Documentado"</span>
+              <span class="text-[11px] text-slate-500 ml-auto">100 pts</span>
+            </div>
+            <div class="flex gap-3 mb-3 text-[11px] text-slate-500 flex-wrap">
+              <span>⏱️ Entrega: <strong class="text-slate-300">7 días</strong></span>
+              <span>📎 Formato: <strong class="text-slate-300">Captura + comentario escrito</strong></span>
+            </div>
+            <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+              <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+              Abre TradingView en BTC/USDT 4H. Traza soporte, resistencia y un patrón de vela. Responde: ¿El mercado está en tendencia alcista, bajista o lateral? ¿Por qué?
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#3b82f6]">✓</span> Captura con anotaciones visibles</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#3b82f6]">✓</span> S/R correctamente marcados y justificados</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#3b82f6]">✓</span> Patrón de vela identificado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 3 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-6 overflow-hidden">
+        <div class="flex items-start gap-4 p-5 bg-gradient-to-r from-[#f0b429]/10 to-transparent border-b border-[#f0b429]/20">
+          <div class="min-w-[42px] h-[42px] bg-[#f0b429]/15 border border-[#f0b429]/30 rounded-xl flex items-center justify-center text-sm font-bold text-[#f0b429]">03</div>
+          <div class="flex-1">
+            <h3 class="text-base font-bold text-white">🛡️ Tema 3 — Gestión de Riesgo: El Pilar de TradingWell</h3>
+            <p class="text-xs text-slate-500">Semana 3 · Lotaje, stop loss, R:R y uso responsable del capital</p>
+          </div>
+          <span class="text-[11px] px-3 py-1 rounded-full bg-[#f0b429]/15 text-[#f0b429] font-semibold shrink-0">Semana 3</span>
+        </div>
+
+        <div class="border-b border-[#1e293b] px-5 py-3">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">📁 Materiales de Estudio</p>
+          <div class="space-y-2.5">
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-sm shrink-0">📄</span>
+                <div><p class="text-sm font-semibold text-white">PDF — "Gestión de Riesgo Profesional"</p><p class="text-[10px] text-slate-500">PDF · Lectura obligatoria</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                El módulo más importante del curso. Aprende a calcular el tamaño de posición, definir un Stop Loss técnico, medir la relación Riesgo:Beneficio y por qué nunca debes arriesgar más del 1-2%.
+              </div>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[#10b981]/10 flex items-center justify-center text-sm shrink-0">📋</span>
+                <div><p class="text-sm font-semibold text-white">Plantilla — Calculadora de Riesgo TradingWell</p><p class="text-[10px] text-slate-500">Google Sheets · Uso permanente</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Ingresa tu capital, % de riesgo y distancia al SL. La calculadora te da el tamaño de posición exacto. Herramienta permanente para tu carrera como trader.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-4">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">✏️ Tarea del Módulo 3</p>
+          <div class="bg-gradient-to-r from-[#f0b429]/5 to-transparent border border-[#f0b429]/20 rounded-xl p-4">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#f0b429]/15 text-[#f0b429] font-bold uppercase">Tarea 3</span>
+              <span class="text-sm font-bold text-white">"Calculando Mi Riesgo Real en 3 Escenarios"</span>
+              <span class="text-[11px] text-slate-500 ml-auto">100 pts</span>
+            </div>
+            <div class="flex gap-3 mb-3 text-[11px] text-slate-500 flex-wrap">
+              <span>⏱️ Entrega: <strong class="text-slate-300">7 días</strong></span>
+              <span>📎 Formato: <strong class="text-slate-300">Captura de calculadora + respuestas</strong></span>
+            </div>
+            <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+              <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+              3 escenarios: capital pequeño ($300), intermedio ($1,500) y escenario propio. Calcula el riesgo en cada uno usando la calculadora y responde: ¿Por qué arriesgar más del 5% por operación puede destruir tu cuenta?
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 4 -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl mb-6 overflow-hidden">
+        <div class="flex items-start gap-4 p-5 bg-gradient-to-r from-[#a855f7]/10 to-transparent border-b border-[#a855f7]/20">
+          <div class="min-w-[42px] h-[42px] bg-[#a855f7]/15 border border-[#a855f7]/30 rounded-xl flex items-center justify-center text-sm font-bold text-[#a855f7]">04</div>
+          <div class="flex-1">
+            <h3 class="text-base font-bold text-white">🌐 Tema 4 — Conexión al Mercado Real con TradingWell</h3>
+            <p class="text-xs text-slate-500">Semana 4 · Señales transparentes, plataformas y operación simulada</p>
+          </div>
+          <span class="text-[11px] px-3 py-1 rounded-full bg-[#a855f7]/15 text-[#a855f7] font-semibold shrink-0">Semana 4</span>
+        </div>
+
+        <div class="border-b border-[#1e293b] px-5 py-3">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">📁 Materiales de Estudio</p>
+          <div class="space-y-2.5">
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-sm shrink-0">📄</span>
+                <div><p class="text-sm font-semibold text-white">PDF — "Cómo Leer e Interpretar una Señal TradingWell"</p><p class="text-[10px] text-slate-500">PDF · Material principal</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Cada señal incluye entrada, Stop Loss, Take Profit y razonamiento técnico. Esta guía te enseña a leerlas correctamente, trasladarlas a tu plataforma y saber cuándo NO operar.
+              </div>
+            </div>
+            <div class="bg-[#1a1f2e] border border-[#1e293b] rounded-lg p-3.5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-sm shrink-0">🎬</span>
+                <div><p class="text-sm font-semibold text-white">Video — "Ejecutar una Operación Paso a Paso"</p><p class="text-[10px] text-slate-500">Screencast · 25-30 min</p></div>
+              </div>
+              <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+                <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+                Tutorial completo en Bybit/Binance/MT4: abrir cuenta demo, configurar orden con SL y TP, monitorear y cerrar. El puente entre la teoría y la práctica.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-4">
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider mb-3">✏️ Tarea Final</p>
+          <div class="bg-gradient-to-r from-[#a855f7]/5 to-transparent border border-[#a855f7]/20 rounded-xl p-4">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#a855f7]/15 text-[#a855f7] font-bold uppercase">Tarea 4 · Final</span>
+              <span class="text-sm font-bold text-white">"Simulando Mi Primera Operación Completa"</span>
+              <span class="text-[11px] text-slate-500 ml-auto">100 pts</span>
+            </div>
+            <div class="flex gap-3 mb-3 text-[11px] text-slate-500 flex-wrap">
+              <span>⏱️ Entrega: <strong class="text-slate-300">10 días</strong></span>
+              <span>📎 Formato: <strong class="text-slate-300">Capturas + informe escrito</strong></span>
+            </div>
+            <div class="bg-[#0a0f1a] border border-[#1e293b] rounded-lg p-3 text-xs text-slate-400 relative">
+              <button class="copy-btn absolute top-2 right-2 bg-[#111827] border border-[#1e293b] text-slate-400 px-2 py-0.5 rounded text-[9px] cursor-pointer" onclick="copyText(this)">Copiar</button>
+              Paso 1: Análisis previo en TradingView. Paso 2: Cálculo de riesgo (max 2%, ratio 1:2). Paso 3: Ejecución en demo con SL y TP. Paso 4: Cierre y reflexión. Todo en MODO DEMO.
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#a855f7]">✓</span> Análisis previo con S/R y patrón documentado</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#a855f7]">✓</span> Cálculo de riesgo correcto (≤2%, ratio ≥1:2)</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#a855f7]">✓</span> Captura de orden con SL y TP configurados</div>
+              <div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-[#a855f7]">✓</span> Reflexión honesta del resultado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETUP GUIDE -->
+      <div class="bg-[#141720] border border-[#1e293b] rounded-xl p-5 mt-8">
+        <h3 class="text-base font-bold text-[#f0b429] flex items-center gap-2 mb-4">⚙️ Guía de Configuración en Google Classroom</h3>
+        <div class="space-y-3">
+          <div class="flex gap-3">
+            <span class="min-w-[24px] h-[24px] bg-[#f0b429]/10 border border-[#f0b429]/30 rounded-full flex items-center justify-center text-[11px] font-bold text-[#f0b429] shrink-0 mt-0.5">1</span>
+            <p class="text-xs text-slate-400"><strong class="text-white">Crear el Aula:</strong> En classroom.google.com → "+" → "Crear clase". Nombre: <em>TradingWell · Curso Introductorio</em>. Sección: Promo [Mes].</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="min-w-[24px] h-[24px] bg-[#f0b429]/10 border border-[#f0b429]/30 rounded-full flex items-center justify-center text-[11px] font-bold text-[#f0b429] shrink-0 mt-0.5">2</span>
+            <p class="text-xs text-slate-400"><strong class="text-white">Crear los 4 Temas:</strong> En "Trabajo en clase" → "Tema". Crea Módulo 1 a 4 en orden secuencial.</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="min-w-[24px] h-[24px] bg-[#f0b429]/10 border border-[#f0b429]/30 rounded-full flex items-center justify-center text-[11px] font-bold text-[#f0b429] shrink-0 mt-0.5">3</span>
+            <p class="text-xs text-slate-400"><strong class="text-white">Agregar Materiales:</strong> Dentro de cada tema → "Material". Sube PDFs, enlaces y archivos. Copia las descripciones de este documento.</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="min-w-[24px] h-[24px] bg-[#f0b429]/10 border border-[#f0b429]/30 rounded-full flex items-center justify-center text-[11px] font-bold text-[#f0b429] shrink-0 mt-0.5">4</span>
+            <p class="text-xs text-slate-400"><strong class="text-white">Crear las Tareas:</strong> Dentro de cada tema → "Tarea". Asigna 7 días, 100 puntos, copia las instrucciones.</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="min-w-[24px] h-[24px] bg-[#f0b429]/10 border border-[#f0b429]/30 rounded-full flex items-center justify-center text-[11px] font-bold text-[#f0b429] shrink-0 mt-0.5">5</span>
+            <p class="text-xs text-slate-400"><strong class="text-white">Invitar Alumnos:</strong> "Personas" → "Invitar alumnos". Pega los correos del Google Form.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end classroom panel -->
+  </div><!-- end content -->
+
+  <!-- Footer -->
+  <div class="text-center py-6 border-t border-[#1e293b] text-[11px] text-slate-600">
+    Diseñado para <strong class="text-[#10b981]">TradingWell</strong> · Ecosistema Google Workspace v1.0
+  </div>
+
+  <script>
+    // ============================================================
+    // MOBILE MENU TOGGLE
+    // ============================================================
+    (function() {
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+          var isOpen = mobileMenu.classList.toggle('open');
+          iconOpen.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+          menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Cerrar al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.remove('open');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Cerrar al hacer clic fuera
+        document.addEventListener('click', function(e) {
+          if (!menuToggle.contains(e.target) && !mobileMenu.contains(e.target) && mobileMenu.classList.contains('open')) {
+            mobileMenu.classList.remove('open');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(function(b) {
+          b.classList.remove('active', 'text-white');
+          b.classList.add('text-slate-500');
+        });
+        this.classList.add('active', 'text-white');
+        this.classList.remove('text-slate-500');
+
+        document.querySelectorAll('.panel').forEach(function(p) {
+          p.classList.remove('active', 'fade-in');
+        });
+        var tab = this.getAttribute('data-tab');
+        var panel = document.getElementById('panel-' + tab);
+        panel.classList.add('active');
+        panel.offsetHeight;
+        panel.classList.add('fade-in');
+      });
+    });
+
+    // Copy function
+    function copyText(btn) {
+      var box = btn.parentElement;
+      var clone = box.cloneNode(true);
+      clone.querySelectorAll('.copy-btn, .absolute').forEach(function(el) { el.remove(); });
+      var text = clone.innerText.trim();
+      navigator.clipboard.writeText(text).then(function() {
+        var orig = btn.textContent;
+        btn.textContent = '✓ Copiado';
+        btn.style.background = '#10b981';
+        btn.style.color = '#000';
+        setTimeout(function() {
+          btn.textContent = orig;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1800);
+      });
+    }
+  </script>
+
+</body>
+</html>

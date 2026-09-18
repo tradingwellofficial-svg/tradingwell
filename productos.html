@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0f1a">
+  <title>TradingWell — Productos</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tw: { dark: '#0a0f1a', darker: '#060912', card: '#111827', border: '#1e293b', accent: '#10b981', 'accent-hover': '#059669', blue: '#3b82f6', 'blue-hover': '#2563eb', muted: '#94a3b8', }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0a0f1a;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background-color: rgba(16, 185, 129, 0.3); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060912; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes fade-in-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes live-pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.8); opacity: 0.3; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes live-pulse-inner {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.15); }
+      50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.3); }
+    }
+
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+
+    .live-dot { display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%; position: relative; }
+    .live-dot::before {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      background: rgba(16, 185, 129, 0.3); animation: live-pulse 2s ease-in-out infinite;
+    }
+    .live-dot::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: #10b981; animation: live-pulse-inner 2s ease-in-out infinite;
+    }
+
+    .card-glow { transition: all 0.4s ease; position: relative; }
+    .card-glow::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(59, 130, 246, 0.3));
+      opacity: 0; transition: opacity 0.4s ease; z-index: -1; filter: blur(3px);
+    }
+    .card-glow:hover::before { opacity: 1; }
+    .card-glow:hover { transform: translateY(-2px) scale(1.005); background: rgba(17, 24, 39, 0.85); }
+    .card-glow-blue::before { background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(16, 185, 129, 0.2)); }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    .nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease; opacity: 0; padding-top: 0; padding-bottom: 0; }
+    .mobile-menu.open { max-height: 600px; opacity: 1; padding-top: 1rem; padding-bottom: 1rem; }
+
+    .btn-cta { cursor: pointer; position: relative; overflow: hidden; }
+
+    /* Platform accordion */
+    .platform-accordion {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.3s ease, margin 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .platform-accordion.open {
+      max-height: 3000px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+    .platform-header .chevron {
+      transition: transform 0.3s ease;
+    }
+    .platform-header.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Platform logos */
+    .platform-logo-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .platform-logo-wrapper.amazon {
+      background: linear-gradient(135deg, rgba(255,153,0,0.15), rgba(255,153,0,0.05));
+      border-color: rgba(255,153,0,0.15);
+    }
+    .platform-logo-wrapper.hotmart {
+      background: linear-gradient(135deg, rgba(255,60,60,0.15), rgba(255,60,60,0.05));
+      border-color: rgba(255,60,60,0.15);
+    }
+    .platform-logo-wrapper.whop {
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(168,85,247,0.05));
+      border-color: rgba(168,85,247,0.15);
+    }
+    .platform-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER                                                        -->
+  <!-- ============================================================ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-tw-dark/80 nav-blur border-b border-tw-border/50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <img src="images/logo.png" alt="TradingWell Official Logo" class="h-8 sm:h-10 w-auto object-contain group-hover:opacity-90 transition-opacity">
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Inicio</a>
+          <a href="index.html#signals" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Señales</a>
+          <a href="index.html#products" class="text-sm font-medium text-tw-accent hover:text-white transition-colors">Productos</a>
+          <a href="index.html#predicciones" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Predicciones</a>
+          <a href="cursos.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Cursos</a>
+          <a href="index.html#plataformas" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Plataformas</a>
+          <a href="index.html#community" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Comunidad</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="https://web.telegram.org/k/#@TradingWell_Hub_Signals_y_Books" target="_blank" rel="noopener noreferrer" data-conversion="telegram-click" class="inline-flex items-center gap-2 bg-[#0088cc] hover:bg-[#006d9c] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-300 btn-cta">
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-bold tracking-wider text-white/70 uppercase">EN VIVO</span>
+            Unirse al Canal
+          </a>
+        </div>
+        <button id="menu-toggle" class="lg:hidden p-2 text-slate-300 hover:text-white transition-colors" aria-label="Abrir menú">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="mobile-menu lg:hidden">
+        <div class="flex flex-col gap-3 pb-4 border-t border-tw-border/40 pt-4">
+          <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Inicio</a>
+          <a href="index.html#signals" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Señales</a>
+          <a href="index.html#products" class="text-sm font-medium text-tw-accent hover:text-white transition-colors py-2">Productos</a>
+          <a href="index.html#predicciones" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Predicciones</a>
+          <a href="cursos.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Cursos</a>
+          <a href="index.html#plataformas" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Plataformas</a>
+          <a href="index.html#community" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">Comunidad</a>
+          <a href="https://web.telegram.org/k/#@TradingWell_Hub_Signals_y_Books" target="_blank" rel="noopener noreferrer" data-conversion="telegram-click" class="inline-flex items-center justify-center gap-2 bg-[#0088cc] hover:bg-[#006d9c] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-300 mt-2">
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-bold tracking-wider text-white/70 uppercase">EN VIVO</span>
+            Unirse al Canal
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- MAIN                                                          -->
+  <!-- ============================================================ -->
+  <main>
+
+    <!-- ============================================================ -->
+    <!-- HERO                                                         -->
+    <!-- ============================================================ -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-tw-accent/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-tw-blue/5 rounded-full blur-3xl"></div>
+      </div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="text-xs font-semibold text-tw-accent uppercase tracking-widest animate-fade-in-up">Catálogo</span>
+        <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold text-white leading-tight animate-fade-in-up delay-100">
+          Todos nuestros <span class="text-transparent bg-clip-text bg-gradient-to-r from-tw-accent to-emerald-300">productos</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-200">
+          Señales de trading, libros educativos, predicciones y más. 
+          Cada producto está disponible en una de nuestras plataformas oficiales.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PLATAFORMAS ACCORDION                                        -->
+    <!-- ============================================================ -->
+    <section class="relative pb-20 sm:pb-28">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Amazon -->
+        <div class="mb-6 reveal">
+          <button class="platform-header w-full flex items-center justify-between gap-4 bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-6 sm:p-7 hover:border-tw-accent/30 transition-all duration-300 text-left cursor-pointer" data-platform="amazon">
+            <div class="flex items-center gap-4">
+              <div class="platform-logo-wrapper amazon">
+                <img src="images/LOGO DE MERCADOS/Logotipo-Amazon.png" alt="Amazon" class="platform-logo">
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Amazon Kindle</h2>
+                <p class="text-xs sm:text-sm text-slate-400 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                  Despliega para ver productos
+                </p>
+              </div>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="platform-accordion" id="accordion-amazon">
+            <div class="grid sm:grid-cols-2 gap-4">
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center text-lg">📘</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">TradingWell Vol. 1</h4>
+                    <p class="text-[10px] text-slate-500">Amazon Kindle</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Introducción al mundo del trading. Fundamentos, psicología y primeros pasos para inversores principiantes.
+                </p>
+                <a href="https://www.amazon.com/dp/XXXXXXXXXX" target="_blank" rel="noopener noreferrer" data-conversion="buy-amazon-vol1" class="block text-center bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center text-lg">📘</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">TradingWell Vol. 2</h4>
+                    <p class="text-[10px] text-slate-500">Amazon Kindle</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Análisis técnico avanzado, patrones de velas y estrategias de entrada y salida con gestión de riesgo.
+                </p>
+                <a href="https://www.amazon.com/dp/XXXXXXXXXX" target="_blank" rel="noopener noreferrer" data-conversion="buy-amazon-vol2" class="block text-center bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotmart -->
+        <div class="mb-6 reveal">
+          <button class="platform-header w-full flex items-center justify-between gap-4 bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-6 sm:p-7 hover:border-tw-accent/30 transition-all duration-300 text-left cursor-pointer" data-platform="hotmart">
+            <div class="flex items-center gap-4">
+              <div class="platform-logo-wrapper hotmart">
+                <img src="images/LOGO DE MERCADOS/Logo_HOTMART.png" alt="Hotmart" class="platform-logo">
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Hotmart</h2>
+                <p class="text-xs sm:text-sm text-slate-400 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                  Despliega para ver productos
+                </p>
+              </div>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="platform-accordion" id="accordion-hotmart">
+            <div class="grid sm:grid-cols-2 gap-4">
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-red-500/10 rounded-xl flex items-center justify-center text-lg">📚</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Curso Completo de Trading</h4>
+                    <p class="text-[10px] text-slate-500">Hotmart</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Formación completa desde cero: psicología, análisis técnico, gestión de riesgo y señales en vivo.
+                </p>
+                <a href="https://hotmart.com/es/marketplace/productos/tradingwell-curso" target="_blank" rel="noopener noreferrer" data-conversion="buy-hotmart-curso" class="block text-center bg-red-500/10 hover:bg-red-500/20 text-red-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-red-500/10 rounded-xl flex items-center justify-center text-lg">📊</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Plantilla de Riesgo Pro</h4>
+                    <p class="text-[10px] text-slate-500">Hotmart</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Calculadora profesional de riesgo en Google Sheets. Incluye lotaje, R:R, drawdown y registro de operaciones.
+                </p>
+                <a href="https://hotmart.com/es/marketplace/productos/tradingwell-riesgo" target="_blank" rel="noopener noreferrer" data-conversion="buy-hotmart-riesgo" class="block text-center bg-red-500/10 hover:bg-red-500/20 text-red-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Whop -->
+        <div class="mb-6 reveal">
+          <button class="platform-header w-full flex items-center justify-between gap-4 bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-6 sm:p-7 hover:border-tw-accent/30 transition-all duration-300 text-left cursor-pointer" data-platform="whop">
+            <div class="flex items-center gap-4">
+              <div class="platform-logo-wrapper whop">
+                <img src="images/LOGO DE MERCADOS/whop_avatar_orange_white.png" alt="Whop" class="platform-logo">
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Whop</h2>
+                <p class="text-xs sm:text-sm text-slate-400 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                  Despliega para ver productos
+                </p>
+              </div>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="platform-accordion" id="accordion-whop">
+            <div class="grid sm:grid-cols-2 gap-4">
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-lg">📡</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Señales Premium</h4>
+                    <p class="text-[10px] text-slate-500">Whop · Membresía</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Acceso a señales de trading en tiempo real con entry, SL, TP y gestión de riesgo. Bitácora transparente y comunidad activa.
+                </p>
+                <a href="https://whop.com/joined/tradingwellofficial/" target="_blank" rel="noopener noreferrer" data-conversion="buy-whop-senales" class="block text-center bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-lg">🔮</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Predicciones Pro</h4>
+                    <p class="text-[10px] text-slate-500">Whop · Membresía</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Análisis documental y fórmulas matemáticas aplicadas para proyectar puntos de entrada y salida del mercado, con registros históricos, datos en tiempo real y proyecciones futuras.
+                </p>
+                <a href="https://whop.com/joined/tradingwellofficial/" target="_blank" rel="noopener noreferrer" data-conversion="buy-whop-predicciones" class="block text-center bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+              <div class="card-glow bg-gradient-to-b from-tw-card to-tw-darker border border-tw-border/60 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-lg">📘</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white"> Biblioteca Digital Completa</h4>
+                    <p class="text-[10px] text-slate-500">Whop · Acceso vitalicio</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                  Todos los libros TradingWell en formato digital, más actualizaciones de por vida y contenido exclusivo para miembros.
+                </p>
+                <a href="https://whop.com/joined/tradingwellofficial/" target="_blank" rel="noopener noreferrer" data-conversion="buy-whop-biblioteca" class="block text-center bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 font-semibold text-sm rounded-xl py-3 transition-all duration-300">
+                  Comprar
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="relative bg-tw-darker border-t border-tw-border/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <a href="index.html">
+              <img src="images/logo.png" alt="TradingWell Official Logo" class="h-8 sm:h-10 w-auto object-contain">
+            </a>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed max-w-xs">
+            Empoderamos a inversores sin experiencia con señales de trading transparentes y educación financiera real.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-4">Enlaces Rápidos</h4>
+          <ul class="space-y-2.5">
+            <li><a href="index.html" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Inicio</a></li>
+            <li><a href="index.html#signals" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Señales</a></li>
+            <li><a href="index.html#products" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Productos</a></li>
+            <li><a href="index.html#predicciones" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Predicciones</a></li>
+            <li><a href="cursos.html" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Cursos</a></li>
+            <li><a href="index.html#community" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Comunidad</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-4">Legal</h4>
+          <ul class="space-y-2.5">
+            <li><a href="privacidad.html" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">Pol&iacute;tica de Privacidad</a></li>
+            <li><a href="terminos.html" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">T&eacute;rminos de Servicio</a></li>
+            <li><a href="mailto:tradingwellofficial@gmail.com" class="text-sm text-slate-500 hover:text-tw-accent transition-colors">tradingwellofficial@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-tw-border/40">
+        <div class="bg-red-950/20 border border-red-900/30 rounded-xl p-5 sm:p-6">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            <div>
+              <h5 class="text-sm font-bold text-red-400 mb-1">Descargo de Responsabilidad de Riesgo</h5>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                El trading de divisas, criptomonedas, acciones y otros instrumentos financieros conlleva un
+                <strong class="text-slate-400">alto nivel de riesgo</strong> y no es adecuado para todos los inversores.
+                El apalancamiento puede aumentar tanto las ganancias como las pérdidas.
+                <strong class="text-slate-400">Los resultados pasados no garantizan rendimientos futuros.</strong>
+                La información proporcionada por TradingWell es únicamente con fines educativos e informativos
+                y no constituye asesoramiento financiero de inversión. Cada inversor es responsable de sus propias
+                decisiones de trading. Nunca inviertas dinero que no puedas permitirte perder.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center text-xs text-slate-600">
+        &copy; 2026 TradingWell. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT                                                    -->
+  <!-- ============================================================ -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ============================================================
+      // 1. MOBILE MENU TOGGLE
+      // ============================================================
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+          var isOpen = mobileMenu.classList.toggle('open');
+          iconOpen.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+          menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.remove('open');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!menuToggle.contains(e.target) && !mobileMenu.contains(e.target) && mobileMenu.classList.contains('open')) {
+            mobileMenu.classList.remove('open');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // ============================================================
+      // 2. CONVERSIÓN DATA LAYER
+      // ============================================================
+      document.querySelectorAll('[data-conversion]').forEach(function(el) {
+        el.addEventListener('click', function(e) {
+          var eventName = this.getAttribute('data-conversion');
+          if (window.dataLayer) {
+            window.dataLayer.push({
+              'event': 'conversion',
+              'conversionType': eventName,
+              'conversionLabel': eventName,
+              'conversionValue': 1.0,
+              'currency': 'USD'
+            });
+          }
+          if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-XXXXXXXXXX/' + eventName,
+              'value': 1.0,
+              'currency': 'USD'
+            });
+          }
+          console.log('[TradingWell] Conversion event:', eventName);
+        });
+      });
+
+      // ============================================================
+      // 3. SCROLL REVEAL
+      // ============================================================
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          revealObserver.observe(el);
+        });
+      }
+
+      // ============================================================
+      // 4. PLATFORM ACCORDION
+      // ============================================================
+      var platformHeaders = document.querySelectorAll('.platform-header');
+      platformHeaders.forEach(function(header) {
+        header.addEventListener('click', function() {
+          var platform = this.getAttribute('data-platform');
+          var accordion = document.getElementById('accordion-' + platform);
+          if (!accordion) return;
+
+          var isOpen = accordion.classList.contains('open');
+
+          // Cerrar todos los demás
+          platformHeaders.forEach(function(h) {
+            var p = h.getAttribute('data-platform');
+            var a = document.getElementById('accordion-' + p);
+            if (a && p !== platform) {
+              a.classList.remove('open');
+              h.classList.remove('open');
+            }
+          });
+
+          // Toggle actual
+          if (isOpen) {
+            accordion.classList.remove('open');
+            header.classList.remove('open');
+          } else {
+            accordion.classList.add('open');
+            header.classList.add('open');
+          }
+        });
+      });
+
+      // ============================================================
+      // 5. NAVBAR SCROLL EFFECT
+      // ============================================================
+      var header = document.querySelector('header');
+      var lastScroll = 0;
+      window.addEventListener('scroll', function() {
+        var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        if (currentScroll > 80) {
+          header.classList.add('shadow-lg', 'shadow-black/20');
+          if (currentScroll > lastScroll && currentScroll > 200) {
+            header.style.transform = 'translateY(-100%)';
+          } else {
+            header.style.transform = 'translateY(0)';
+          }
+        } else {
+          header.classList.remove('shadow-lg', 'shadow-black/20');
+          header.style.transform = 'translateY(0)';
+        }
+        lastScroll = currentScroll;
+      });
+
+      console.log('[TradingWell] Página de productos inicializada correctamente.');
+    })();
+  </script>
+
+</body>
+</html>

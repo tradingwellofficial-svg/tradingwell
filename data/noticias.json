@@ -1,0 +1,24 @@
+[
+  {
+    "id": "n1",
+    "title": "Bienvenidos al nuevo canal de TradingWell",
+    "category": "Anuncios",
+    "date": "2026-08-01",
+    "excerpt": "Estrenamos nuestro espacio oficial con señales gratuitas y educación financiera transparente.",
+    "body": "Bienvenido a la sección de Noticias de TradingWell. Aquí publicaremos anuncios oficiales, análisis de mercado y novedades de la comunidad.\n\nRecuerda que puedes unirte gratis a nuestro canal de Telegram para recibir señales en tiempo real.",
+    "image": "",
+    "video": "",
+    "audio": ""
+  },
+  {
+    "id": "n2",
+    "title": "Cómo leer una señal de trading correctamente",
+    "category": "Educación",
+    "date": "2026-08-05",
+    "excerpt": "Te explicamos el entry, stop loss y take profit para que gestiones tu riesgo como un profesional.",
+    "body": "Cada señal que publicamos incluye entry, stop loss y take profit. El stop loss es tu seguro de vida en el trading: nunca operes sin él.\n\nLa gestión de riesgo profesional significa arriesgar como máximo el 1-2% de tu capital por operación.",
+    "image": "",
+    "video": "",
+    "audio": ""
+  }
+]
