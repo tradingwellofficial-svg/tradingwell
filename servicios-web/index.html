@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131e">
+  <meta name="description" content="TradingWell desarrolla páginas web, catálogos digitales, sistemas de pedidos, inventario, delivery y herramientas para negocios e inversores.">
+  <meta property="og:title" content="TradingWell — Desarrollo web y servicios digitales">
+  <meta property="og:description" content="Tu negocio merece una presencia digital que trabaje contigo. Páginas web desde US$20 y soluciones que crecen con tu operación.">
+  <meta property="og:type" content="website">
+  <title>TradingWell | Desarrollo web y servicios digitales</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2432'/%3E%3Cpath d='M12 43 25 30l9 8 18-21' fill='none' stroke='%2346e0c1' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 17h13v13' fill='none' stroke='%2346e0c1' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#07131e;--panel:#0d1f2c;--panel2:#102635;--line:rgba(181,215,227,.14);--text:#edf6f8;--muted:#9bb1bd;--mint:#46e0c1;--blue:#69b9ff;--gold:#ffd27a;--radius:22px;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 82% 4%,rgba(35,123,132,.19),transparent 33%),radial-gradient(ellipse at 0% 28%,rgba(42,106,164,.15),transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(7,19,30,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.25rem}
+    .brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(70,224,193,.32);border-radius:13px;background:linear-gradient(145deg,rgba(70,224,193,.17),rgba(105,185,255,.08))}
+    .brand-mark svg{width:25px;height:25px}
+    .brand span span{color:var(--mint)}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#b4c7d0;font-size:.91rem}
+    .nav-links a:hover{color:var(--mint)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:999px;padding:12px 19px;font-weight:750;transition:transform .2s ease,filter .2s ease,background .2s ease;cursor:pointer}
+    .nav-cta,.btn-primary{background:var(--mint);color:#06221f;box-shadow:0 8px 28px rgba(70,224,193,.14)}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .btn-secondary{border-color:rgba(190,220,230,.22);background:rgba(255,255,255,.035);color:var(--text)}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 11px}
+    .hero{padding:90px 0 72px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:58px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(70,224,193,.24);border-radius:999px;background:rgba(70,224,193,.07);color:var(--mint);font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+    h1{font-size:clamp(2.8rem,5.9vw,5.25rem);line-height:1.02;letter-spacing:-.065em;margin:23px 0 22px;max-width:760px}
+    h1 .accent{color:var(--mint)}
+    .hero-copy{font-size:1.12rem;max-width:625px;color:#b3c5ce}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:31px}
+    .micro-trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:#9bb1bd;font-size:.86rem}
+    .micro-trust span{display:flex;align-items:center;gap:8px}
+    .check{color:var(--mint);font-weight:900}
+    .hero-visual{min-height:420px;position:relative;display:grid;place-items:center}
+    .orb{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,rgba(70,224,193,.18),rgba(39,128,157,.06) 54%,transparent 70%);filter:blur(3px)}
+    .dashboard{position:relative;width:min(100%,440px);padding:24px;border:1px solid rgba(176,217,229,.2);border-radius:26px;background:linear-gradient(150deg,rgba(18,43,58,.94),rgba(9,26,39,.92));box-shadow:0 30px 90px rgba(0,0,0,.32);transform:rotate(2deg)}
+    .dash-top{display:flex;align-items:center;justify-content:space-between;color:#9db4bf;font-size:.8rem}
+    .live{color:var(--mint);font-weight:800}
+    .dash-title{font-size:1.24rem;font-weight:800;margin:21px 0 5px}
+    .dash-sub{color:var(--muted);font-size:.83rem}
+    .chart{height:145px;margin:22px 0 17px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(170,208,220,.08) 36px),repeating-linear-gradient(to right,transparent 0,transparent 53px,rgba(170,208,220,.06) 54px);position:relative;overflow:hidden;border-radius:9px}
+    .chart svg{position:absolute;inset:0;width:100%;height:100%}
+    .dash-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .dash-card{padding:12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+    .dash-card small{display:block;color:#92aab6;font-size:.7rem}
+    .dash-card b{display:block;font-size:.95rem;margin-top:5px}
+    .float-tag{position:absolute;padding:12px 15px;border:1px solid rgba(70,224,193,.24);border-radius:15px;background:#102b38;box-shadow:0 15px 35px rgba(0,0,0,.24);font-size:.8rem;font-weight:750}
+    .float-tag.one{top:38px;right:-2px;color:var(--mint)}
+    .float-tag.two{bottom:38px;left:-15px;color:#b7d9ff}
+    .section{padding:78px 0}
+    .section-head{max-width:720px;margin:0 auto 39px;text-align:center}
+    .kicker{color:var(--mint);font-size:.75rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1.1;margin:13px 0}
+    .section-head p{color:var(--muted);font-size:1.02rem}
+    .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:10px}
+    .feature{padding:22px 23px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .feature b{display:block;margin:7px 0 4px}
+    .feature p{margin:0;color:var(--muted);font-size:.89rem}
+    .feature-icon{font-size:1.35rem}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service-card{position:relative;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,38,53,.93),rgba(9,26,38,.94));display:flex;flex-direction:column;min-height:260px}
+    .service-card.featured{border-color:rgba(70,224,193,.55);box-shadow:0 15px 50px rgba(30,150,132,.09)}
+    .service-card.featured:before{content:"RECOMENDADO PARA EMPEZAR";position:absolute;top:-11px;left:20px;padding:4px 10px;border-radius:999px;background:var(--mint);color:#08251f;font-size:.62rem;letter-spacing:.08em;font-weight:900}
+    .service-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:rgba(70,224,193,.1);font-size:1.35rem}
+    .service-card h3{font-size:1.12rem;margin:17px 0 7px}
+    .service-card p{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+    .price-row{margin-top:auto;display:flex;align-items:baseline;gap:7px;border-top:1px solid var(--line);padding-top:15px}
+    .price{font-size:1.55rem;font-weight:900;letter-spacing:-.04em;color:var(--mint)}
+    .price-note{font-size:.78rem;color:#91a9b5}
+    .tag{display:inline-flex;align-self:flex-start;margin-top:7px;padding:5px 9px;border-radius:8px;background:rgba(105,185,255,.09);color:#a9d4ff;font-size:.72rem;font-weight:750}
+    .note-box{margin:25px auto 0;padding:16px 18px;max-width:900px;border:1px solid rgba(255,210,122,.24);border-radius:15px;background:rgba(255,210,122,.055);color:#d8c9a8;font-size:.84rem}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+    .step{padding:23px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);counter-increment:step}
+    .step:before{content:"0" counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(70,224,193,.1);color:var(--mint);font-weight:900;margin-bottom:19px}
+    .step h3{margin:0 0 7px;font-size:1rem}
+    .step p{margin:0;color:var(--muted);font-size:.88rem}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+    .panel{padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,38,53,.83),rgba(9,26,38,.82))}
+    .panel h3{font-size:1.35rem;margin:0 0 12px}
+    .panel p{color:var(--muted)}
+    .bullet-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+    .bullet-list li{display:flex;gap:10px;color:#c3d2d9;font-size:.92rem}
+    .bullet-list li:before{content:"✓";color:var(--mint);font-weight:900}
+    .quote-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;align-items:start}
+    .quote-aside{padding:28px;border:1px solid rgba(70,224,193,.22);border-radius:var(--radius);background:linear-gradient(160deg,rgba(31,99,102,.22),rgba(12,33,47,.88))}
+    .quote-aside h3{font-size:1.5rem;line-height:1.15;margin:12px 0}
+    .quote-aside p{color:#abc0ca;font-size:.92rem}
+    .quote-aside .big-price{font-size:2.8rem;letter-spacing:-.07em;color:var(--mint);font-weight:950;margin:17px 0 0}
+    .form-card{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.026)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-size:.83rem;color:#c2d1d8;font-weight:700}
+    input,select,textarea{width:100%;padding:12px 13px;color:var(--text);background:#091a27;border:1px solid rgba(181,215,227,.19);border-radius:11px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(70,224,193,.1)}
+    textarea{min-height:105px;resize:vertical}
+    select option{background:#091a27}
+    .form-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:19px}
+    .form-hint{font-size:.77rem;color:#91a8b3;margin:14px 0 0}
+    .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .contact-link{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;color:#c7d7de;font-size:.84rem}
+    .contact-link:hover{border-color:rgba(70,224,193,.5);color:var(--mint)}
+    .contact-link.disabled{opacity:.45;cursor:not-allowed}
+    .footer{padding:34px 0;border-top:1px solid var(--line);color:#91a8b4;font-size:.82rem}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer strong{color:var(--text)}
+    .disclaimer{max-width:850px;margin-top:16px;color:#728b98;font-size:.75rem}
+    .reveal{animation:rise .75s both}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:25px}.hero-visual{min-height:360px}.dashboard{max-width:430px}.services{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.quote-layout{grid-template-columns:1fr}.nav-links{gap:14px}}
+    @media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 28px))}.nav{min-height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:#091a27;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:8px 0}.nav-cta{display:none}.hero{padding:64px 0 45px}h1{font-size:clamp(2.6rem,13vw,4rem)}.hero-copy{font-size:1rem}.hero-visual{min-height:320px}.orb{width:300px;height:300px}.dashboard{padding:17px;transform:none}.float-tag.one{right:-3px;top:14px}.float-tag.two{left:-3px;bottom:12px}.feature-strip,.services,.steps,.two-col{grid-template-columns:1fr}.section{padding:58px 0}.section-head{margin-bottom:28px}.service-card{min-height:235px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card,.panel{padding:21px}.micro-trust{gap:12px}.hero-actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="TradingWell inicio">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 23.5 12 15l5.5 5L28 7" stroke="#46e0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 7h8v8" stroke="#46e0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Trading<span>Well</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Proceso</a><a href="#nosotros">TradingWell</a><a href="#cotizar">Contacto</a>
+    </nav>
+    <a class="nav-cta" href="#cotizar">Solicitar proyecto <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Desarrollo web para negocios</span>
+        <h1>Tu negocio merece una presencia digital <span class="accent">que trabaje contigo.</span></h1>
+        <p class="hero-copy">Creamos páginas web, catálogos y sistemas digitales para que tu negocio se vea profesional, reciba pedidos y pueda crecer con procesos más organizados.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cotizar">Comenzar desde US$20 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#servicios">Explorar soluciones</a>
+        </div>
+        <div class="micro-trust">
+          <span><b class="check">✓</b> Diseño adaptable a móviles</span>
+          <span><b class="check">✓</b> Atención directa</span>
+          <span><b class="check">✓</b> Soluciones escalables</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal" aria-label="Panel gráfico conceptual de gestión digital">
+        <div class="orb"></div>
+        <div class="dashboard">
+          <div class="dash-top"><span>TRADINGWELL / DIGITAL</span><span class="live">● ONLINE</span></div>
+          <div class="dash-title">Tu operación, conectada.</div>
+          <div class="dash-sub">Una base digital para presentar, recibir y organizar.</div>
+          <div class="chart">
+            <svg viewBox="0 0 420 145" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#46e0c1" stop-opacity=".3"/><stop offset="1" stop-color="#46e0c1" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 119 C30 111 35 96 64 104 S105 86 130 93 S166 59 196 75 S231 51 257 63 S293 37 316 51 S351 29 375 34 S402 18 420 12 L420 145 L0 145Z" fill="url(#area)"/>
+              <path d="M0 119 C30 111 35 96 64 104 S105 86 130 93 S166 59 196 75 S231 51 257 63 S293 37 316 51 S351 29 375 34 S402 18 420 12" fill="none" stroke="#46e0c1" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="420" cy="12" r="5" fill="#46e0c1"/>
+            </svg>
+          </div>
+          <div class="dash-cards">
+            <div class="dash-card"><small>Presencia web</small><b>Activa</b></div>
+            <div class="dash-card"><small>Pedidos</small><b>Organizados</b></div>
+            <div class="dash-card"><small>Gestión</small><b>Conectada</b></div>
+          </div>
+        </div>
+        <div class="float-tag one">↗ Crece en digital</div>
+        <div class="float-tag two">⌁ Hecho para tu negocio</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Ventajas principales">
+    <div class="feature-strip">
+      <article class="feature"><span class="feature-icon">✦</span><b>Comienza con lo esencial</b><p>Una página profesional con logo e información de tu negocio desde US$20.</p></article>
+      <article class="feature"><span class="feature-icon">⌘</span><b>Agrega funciones cuando las necesites</b><p>Pedidos, inventario, entregas y paneles de administración por etapas.</p></article>
+      <article class="feature"><span class="feature-icon">↗</span><b>Comunicación directa</b><p>Solicita una propuesta por correo y coordina los detalles de tu proyecto.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Soluciones digitales</span>
+        <h2>De una página sencilla a una operación conectada.</h2>
+        <p>Empieza con una presencia online y añade herramientas conforme aumenten tus pedidos y necesidades de gestión.</p>
+      </div>
+      <div class="services">
+        <article class="service-card featured">
+          <div class="service-icon">◈</div><h3>Página web + logo</h3>
+          <p>Una web de presentación con identidad visual básica, información del negocio, servicios o productos y botones de contacto.</p>
+          <span class="tag">Ideal para iniciar</span>
+          <div class="price-row"><span class="price">US$20</span><span class="price-note">precio inicial · proyecto básico</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">▤</div><h3>Pedidos y confirmaciones</h3>
+          <p>Catálogo o listado de productos, consultas del cliente y envío de solicitudes o confirmaciones por WhatsApp o correo.</p>
+          <div class="price-row"><span class="price">3%</span><span class="price-note">comisión de referencia sobre ventas gestionadas</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">▦</div><h3>Inventario sincronizado</h3>
+          <p>Registro de existencias y sincronización de pedidos para mantener la operación comercial más organizada.</p>
+          <div class="price-row"><span class="price">6%</span><span class="price-note">comisión total del nivel</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">⌖</div><h3>Gestión de delivery</h3>
+          <p>Seguimiento de entregas y constancias de recepción para el negocio, el repartidor y el cliente.</p>
+          <div class="price-row"><span class="price">9%</span><span class="price-note">comisión total del nivel</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">▣</div><h3>Sistema SaaS empresarial</h3>
+          <p>Administración de usuarios, permisos e historial de actividad: registros, ediciones y eliminaciones auditables.</p>
+          <div class="price-row"><span class="price">12%</span><span class="price-note">comisión total del nivel</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">◉</div><h3>Alertas y monitorización</h3>
+          <p>Notificaciones importantes por correo, WhatsApp y Telegram, además de alertas técnicas de disponibilidad y hosting.</p>
+          <div class="price-row"><span class="price">20%</span><span class="price-note">comisión total del nivel avanzado</span></div>
+        </article>
+      </div>
+      <div class="note-box"><strong>Cómo se calculan los porcentajes:</strong> son niveles de comisión de referencia sobre las ventas gestionadas por el sistema; no se suman entre sí. El porcentaje, la base de cálculo, las responsabilidades, los costos de terceros y las condiciones se acuerdan por escrito antes de activar cada módulo. La web básica de US$20 es un servicio independiente. Los sistemas de inventario, delivery y SaaS requieren backend, base de datos y alojamiento compatible; no forman parte de una página estática básica.</div>
+    </div>
+  </section>
+
+  <section class="section" id="planes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Más que desarrollo web</span>
+        <h2>Herramientas digitales para distintas necesidades.</h2>
+        <p>TradingWell combina desarrollo, gestión tecnológica y recursos de análisis para negocios e inversores.</p>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>Para negocios y emprendedores</h3>
+          <p>Digitaliza la presentación de tus productos y mejora la coordinación de tus operaciones.</p>
+          <ul class="bullet-list">
+            <li>Diseño web responsive y catálogos digitales.</li>
+            <li>Formularios de solicitud y pedidos.</li>
+            <li>Automatización de tareas y gestión de datos.</li>
+            <li>Inventario, seguimiento de entregas y paneles.</li>
+            <li>Soporte técnico y optimización digital.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Para inversores y participantes del mercado</h3>
+          <p>Recursos tecnológicos y análisis informativo para apoyar el seguimiento de mercados financieros.</p>
+          <ul class="bullet-list">
+            <li>Herramientas digitales para análisis de mercado.</li>
+            <li>Indicadores y automatizaciones a medida.</li>
+            <li>Organización de información multiactivo.</li>
+            <li>Recursos para TradingView y Pine Script.</li>
+            <li>Orientación tecnológica sobre plataformas y flujos de trabajo.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proceso">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Proceso de trabajo</span>
+        <h2>Claro desde el primer mensaje.</h2>
+        <p>Definimos el alcance antes de desarrollar. Así sabes qué incluye tu proyecto, cuánto cuesta y qué necesitas para publicarlo.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>Cuéntanos tu idea</h3><p>Describe tu negocio, los productos o servicios y el objetivo de la página.</p></article>
+        <article class="step"><h3>Recibe una propuesta</h3><p>Definimos funciones, alcance, tiempos, costos y cualquier servicio externo necesario.</p></article>
+        <article class="step"><h3>Diseño y desarrollo</h3><p>Construimos la solución y revisamos contigo su funcionamiento antes de publicarla.</p></article>
+        <article class="step"><h3>Entrega y soporte</h3><p>Publicamos el proyecto y acordamos el soporte o las mejoras que necesites.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nosotros">
+    <div class="wrap two-col">
+      <article class="panel">
+        <span class="kicker">TradingWell</span>
+        <h2>Advisory & digital services.</h2>
+        <p>Servicios digitales y herramientas para negocios e inversores en mercados financieros. Nuestro enfoque integra desarrollo web, automatización, soporte tecnológico, gestión de información y análisis de plataformas.</p>
+        <ul class="bullet-list">
+          <li>Soluciones prácticas y escalables.</li>
+          <li>Comunicación directa y alcance definido.</li>
+          <li>Herramientas para trabajar en múltiples plataformas.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <span class="kicker">Pagos y contratación</span>
+        <h3>Condiciones transparentes.</h3>
+        <p>Primero revisamos tu solicitud y confirmamos el presupuesto. Los datos e instrucciones de pago se facilitan de forma privada al aprobar el proyecto y bajo el nombre comercial TradingWell, según el medio acordado.</p>
+        <p>No publicamos números de cuenta, documentos personales ni credenciales de pago en esta página.</p>
+        <p>El precio inicial corresponde a una página de presentación básica. Dominio propio, alojamiento externo, mantenimiento y servicios de terceros pueden generar costos adicionales.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="cotizar">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Solicita tu proyecto</span>
+        <h2>Cuéntanos qué necesitas construir.</h2>
+        <p>Completa los datos y prepara una solicitud para enviarla directamente a TradingWell.</p>
+      </div>
+      <div class="quote-layout">
+        <aside class="quote-aside">
+          <span class="eyebrow">Oferta de lanzamiento</span>
+          <h3>Tu primera página web profesional.</h3>
+          <p>Presencia digital, logo básico e información principal de tu negocio. El alcance definitivo se confirma antes de comenzar.</p>
+          <div class="big-price">US$20</div>
+          <p>Precio inicial para una página básica. Los módulos adicionales se cotizan según el alcance.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:tradingwellofficial@gmail.com?subject=Consulta%20de%20servicios%20TradingWell">✉ Email</a>
+            <a class="contact-link disabled" href="#cotizar" data-contact="whatsapp" aria-disabled="true" title="Canal pendiente de configurar">◉ WhatsApp · configurar</a>
+            <a class="contact-link disabled" href="#cotizar" data-contact="telegram" aria-disabled="true" title="Canal pendiente de configurar">➤ Telegram · configurar</a>
+          </div>
+        </aside>
+        <form class="form-card" id="quoteForm">
+          <div class="form-grid">
+            <div class="field"><label for="clientName">Tu nombre</label><input id="clientName" name="clientName" autocomplete="name" placeholder="Nombre de contacto" required></div>
+            <div class="field"><label for="businessName">Nombre del negocio</label><input id="businessName" name="businessName" placeholder="Empresa o emprendimiento" required></div>
+            <div class="field"><label for="service">Servicio que te interesa</label>
+              <select id="service" name="service" required>
+                <option value="Página web + logo básico — US$20">Página web + logo básico — US$20</option>
+                <option value="Pedidos y confirmaciones — 3%">Pedidos y confirmaciones — 3%</option>
+                <option value="Inventario sincronizado — 6%">Inventario sincronizado — 6%</option>
+                <option value="Gestión de delivery — 9%">Gestión de delivery — 9%</option>
+                <option value="Sistema SaaS empresarial — 12%">Sistema SaaS empresarial — 12%</option>
+                <option value="Alertas y monitorización — 20%">Alertas y monitorización — 20%</option>
+                <option value="Asesoría / herramientas digitales para inversores">Asesoría / herramientas para inversores</option>
+                <option value="Otro servicio / proyecto personalizado">Otro servicio / proyecto personalizado</option>
+              </select>
+            </div>
+            <div class="field"><label for="channel">Canal de respuesta preferido</label>
+              <select id="channel" name="channel"><option>Email</option><option>WhatsApp</option><option>Telegram</option></select>
+            </div>
+            <div class="field full"><label for="details">Describe brevemente tu proyecto</label><textarea id="details" name="details" placeholder="¿Qué vendes? ¿Qué funciones necesitas? ¿Tienes una web actual?"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Preparar solicitud <span aria-hidden="true">→</span></button>
+            <a class="btn btn-secondary" href="mailto:tradingwellofficial@gmail.com?subject=Consulta%20TradingWell">Escribir por email</a>
+          </div>
+          <p class="form-hint">El formulario prepara el mensaje en tu aplicación de correo o en el canal disponible. No almacena ni envía tus datos a un servidor desde esta página.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 23.5 12 15l5.5 5L28 7" stroke="#46e0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 7h8v8" stroke="#46e0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Trading<span>Well</span></span></a>
+      <span>© <span id="year"></span> TradingWell. Todos los derechos reservados.</span>
+      <a href="mailto:tradingwellofficial@gmail.com">Contactar</a>
+    </div>
+    <p class="disclaimer">La información sobre mercados financieros tiene fines educativos e informativos y no constituye una recomendación personalizada de inversión. Toda inversión implica riesgos y puede generar pérdidas. Los resultados no están garantizados. Los porcentajes comerciales publicados son referencias sujetas a contrato y a la definición de las ventas que serán contabilizadas.</p>
+  </div>
+</footer>
+
+<script>
+  // Configuración de canales. Añade el teléfono internacional sin "+" ni espacios
+  // y el usuario de Telegram sin "@". No introduzcas datos bancarios aquí.
+  const CONTACT = {
+    email: "tradingwellofficial@gmail.com",
+    whatsapp: "", // Ejemplo de formato: 58412XXXXXXX
+    telegram: ""  // Ejemplo: TradingWellOfficial
+  };
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(opened));
+    menuToggle.textContent = opened ? "✕" : "☰";
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  }));
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const waButton = document.querySelector('[data-contact="whatsapp"]');
+  const tgButton = document.querySelector('[data-contact="telegram"]');
+  if (CONTACT.whatsapp) {
+    waButton.classList.remove("disabled");
+    waButton.removeAttribute("aria-disabled");
+    waButton.href = "https://wa.me/" + CONTACT.whatsapp;
+    waButton.textContent = "◉ WhatsApp";
+    waButton.target = "_blank";
+    waButton.rel = "noopener";
+  }
+  if (CONTACT.telegram) {
+    tgButton.classList.remove("disabled");
+    tgButton.removeAttribute("aria-disabled");
+    tgButton.href = "https://t.me/" + CONTACT.telegram;
+    tgButton.textContent = "➤ Telegram";
+    tgButton.target = "_blank";
+    tgButton.rel = "noopener";
+  }
+  [waButton, tgButton].forEach((button) => button.addEventListener("click", (event) => {
+    if (button.classList.contains("disabled")) {
+      event.preventDefault();
+      alert("Este canal todavía no está configurado. Puedes enviar tu solicitud por correo electrónico.");
+    }
+  }));
+
+  document.getElementById("quoteForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const message = [
+      "Hola TradingWell. Quiero solicitar información sobre un proyecto.",
+      "",
+      "Contacto: " + data.get("clientName"),
+      "Negocio: " + data.get("businessName"),
+      "Servicio: " + data.get("service"),
+      "Canal preferido: " + data.get("channel"),
+      "Descripción: " + (data.get("details") || "Pendiente de definir"),
+      "",
+      "Enviado desde la web de TradingWell."
+    ].join("\n");
+
+    const channel = data.get("channel");
+    if (channel === "WhatsApp" && CONTACT.whatsapp) {
+      window.open("https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    } else if (channel === "Telegram" && CONTACT.telegram) {
+      window.open("https://t.me/share/url?url=" + encodeURIComponent(location.href) + "&text=" + encodeURIComponent(message), "_blank", "noopener");
+    } else {
+      const subject = encodeURIComponent("Nueva solicitud de servicio — TradingWell");
+      window.location.href = "mailto:" + CONTACT.email + "?subject=" + subject + "&body=" + encodeURIComponent(message);
+      if (channel !== "Email") {
+        alert("WhatsApp o Telegram aún no están configurados. Hemos preparado la solicitud por correo electrónico como alternativa.");
+      }
+    }
+  });
+</script>
+</body>
+</html>
